@@ -52,9 +52,29 @@ footer{text-align:center;color:#8290a5;padding:25px}
 <h2>System Information</h2>
 <p>Platform: Web</p>
 <p>Version: 1.0</p>
-<p>Backend: Not Connected</p>
+<p>Termux Status: <strong id="termux-status">Loading...</strong></p>
+<p>Last Update: <span id="updated-at">—</span></p>
 </div>
 <footer>BR RANK SQUAD © 2026</footer>
 </div>
+
+<script>
+async function loadTermuxStatus() {
+  const status = document.getElementById('termux-status');
+  const updated = document.getElementById('updated-at');
+  try {
+    const response = await fetch('./status.json?t=' + Date.now());
+    if (!response.ok) throw new Error('Status unavailable');
+    const data = await response.json();
+    status.textContent = data.status || 'UNKNOWN';
+    updated.textContent = data.updated_at || 'Not available';
+  } catch (error) {
+    status.textContent = 'UNAVAILABLE';
+    updated.textContent = 'Could not load status';
+  }
+}
+loadTermuxStatus();
+</script>
+
 </body>
 </html>
