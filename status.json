@@ -1,5 +1,5 @@
 {
-  "status": "STOPPED",
-  "message": "Process not running",
-  "updated_at": "2026-11-30T13:30:02.702064+00:00"
+  "status": "RUNNING",
+  "message": "Process detected",
+  "updated_at": "2026-11-30T13:31:00.724971+00:00"
 }
