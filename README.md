@@ -1,0 +1,1 @@
+# BR-RANK-SQUAD
